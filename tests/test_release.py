@@ -47,20 +47,20 @@ def deb(path):
 
 
 def check_packages(folder):
-    control, installed = deb(folder/"branchdesk_0.1.0_all.deb")
-    for key in [b"Architecture: all", b"python3-tk", b"git (>= 2.34)", b"Version: 0.1.0"]:
+    control, installed = deb(folder/"xytlxgitquay_0.1.1_all.deb")
+    for key in [b"Architecture: all", b"python3-tk", b"git (>= 2.34)", b"Version: 0.1.1"]:
         assert key in control["control"][1]
     config = ConfigParser(interpolation=None)
-    config.read_string(installed["usr/share/applications/branchdesk.desktop"][1].decode())
+    config.read_string(installed["usr/share/applications/xytlxgitquay.desktop"][1].decode())
     app = config["Desktop Entry"]
     assert installed[app["Exec"].lstrip("/")][0] == 0o755
     assert installed["usr/share/icons/hicolor/128x128/apps/"+app["Icon"]+".png"][1].startswith(b"\x89PNG")
-    portable = archive((folder/"BranchDesk-Linux.tar.gz").read_bytes())
-    assert portable["BranchDesk/branchdesk.sh"][0] == 0o755
-    for file in ("start.py", "branchdesk/__init__.py", "branchdesk/ui.py", "branchdesk/git.py",
-                 "branchdesk/widgets.py", "branchdesk/icon.png"):
-        assert portable["BranchDesk/"+file] == installed["usr/share/branchdesk/"+file]
-    for mode, script in (installed["usr/bin/branchdesk"], portable["BranchDesk/branchdesk.sh"]):
+    portable = archive((folder/"XytlxGitQuay-Linux.tar.gz").read_bytes())
+    assert portable["XytlxGitQuay/xytlxgitquay.sh"][0] == 0o755
+    for file in ("start.py", "xytlxgitquay/__init__.py", "xytlxgitquay/ui.py", "xytlxgitquay/git.py",
+                 "xytlxgitquay/widgets.py", "xytlxgitquay/icon.png"):
+        assert portable["XytlxGitQuay/"+file] == installed["usr/share/xytlxgitquay/"+file]
+    for mode, script in (installed["usr/bin/xytlxgitquay"], portable["XytlxGitQuay/xytlxgitquay.sh"]):
         assert script.startswith(b"#!/bin/sh\n") and b"\r" not in script
         assert mode == 0o755
 

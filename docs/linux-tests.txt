@@ -7,11 +7,11 @@ Tk 8.6 1440
 dea9414ebad75eda24d02dd92259f6bf9dd34ed040fde677009bc3e13fb98c87  /app.deb
 dd47f0f1cc77828d81cee28e7bd47d5302c47b503b18567cf5a4eda12fa30ead  /bd.tar.gz
 dpkg_status=0
-Window OK [(b'BranchDesk   \xc2\xb7   Git \xe5\xb7\xa5\xe4\xbd\x9c\xe5\x8f\xb0', 1140, 740)]
+Window OK [(b'XytlxGitQuay   \xc2\xb7   Git \xe5\xb7\xa5\xe4\xbd\x9c\xe5\x8f\xb0', 1140, 740)]
 installed_window=0
-Window OK [(b'BranchDesk   \xc2\xb7   Git \xe5\xb7\xa5\xe4\xbd\x9c\xe5\x8f\xb0', 1140, 740)]
+Window OK [(b'XytlxGitQuay   \xc2\xb7   Git \xe5\xb7\xa5\xe4\xbd\x9c\xe5\x8f\xb0', 1140, 740)]
 portable_window=0
-Testing installed files /usr/share/branchdesk/branchdesk/__init__.py /usr/share/branchdesk/branchdesk/ui.py
+Testing installed files /usr/share/xytlxgitquay/xytlxgitquay/__init__.py /usr/share/xytlxgitquay/xytlxgitquay/ui.py
 test_cancel_push_then_retry (tests.test_gui.DesktopTests.test_cancel_push_then_retry) ... ok
 test_cancel_replacing_partially_staged_file (tests.test_gui.DesktopTests.test_cancel_replacing_partially_staged_file) ... ok
 test_closed_window_drops_tk_resources_before_next_worker (tests.test_gui.DesktopTests.test_closed_window_drops_tk_resources_before_next_worker) ... ok

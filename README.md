@@ -1,8 +1,11 @@
-# BranchDesk 0.1.0
+# XytlxGitQuay 0.1.1
+
+> [权利与来源](RIGHTS.md) · [下载最新版](https://github.com/xytlx/XytlxGitQuay/releases/latest)　原项目名为 BranchDesk，0.1.1 起改用 XytlxGitQuay。保留原有版权署名和历史版本以便追溯。Windows 建议下载 XytlxGitQuay-Windows-x64.zip，解压后保留随附许可。
+
 
 用中文管理本地 Git 项目。选择文件，核对改动，写下一句说明，就能把当前版本保存在本机。练习仓库自带旅行计划和行李清单，无需账号。
 
-BranchDesk 是独立的 MIT 开源项目，与 GitHub 和 GitHub Desktop 无隶属关系。需求线索来自 [GitHub Desktop 的 Linux 需求讨论](https://github.com/desktop/desktop/issues/1525)。本项目使用系统 Git，界面和图标独立制作。
+XytlxGitQuay 是独立的 MIT 开源项目，与 GitHub 和 GitHub Desktop 无隶属关系。需求线索来自 [GitHub Desktop 的 Linux 需求讨论](https://github.com/desktop/desktop/issues/1525)。本项目使用系统 Git，界面和图标独立制作。
 
 ![练习仓库中，旅行计划已暂存，行李清单尚未暂存](docs/staged.png)
 
@@ -10,21 +13,21 @@ BranchDesk 是独立的 MIT 开源项目，与 GitHub 和 GitHub Desktop 无隶�
 
 | 使用环境 | 交付文件 | 打开方式 |
 | --- | --- | --- |
-| Debian 12 / Ubuntu 22.04 或更新版本 | `branchdesk_0.1.0_all.deb` | 用软件安装器打开，安装后在应用菜单搜索 BranchDesk |
-| 其他 Linux 图形桌面 | `BranchDesk-Linux.tar.gz` | 完整解压，允许 `branchdesk.sh` 执行，双击并选择运行 |
-| Windows x64 试用 | `BranchDesk-Windows-x64.exe` | 准备好 Git 后双击，无需安装 Python |
-| 首次使用 | `先读我.html` | 双击打开离线图文指南 |
-| 查看或修改源码 | `BranchDesk-Source.zip` | 解压后阅读本文件和 [测试记录](docs/TESTING.md) |
+| Debian 12 / Ubuntu 22.04 或更新版本 | `xytlxgitquay_0.1.1_all.deb` | 用软件安装器打开，安装后在应用菜单搜索 XytlxGitQuay |
+| 其他 Linux 图形桌面 | `XytlxGitQuay-Linux.tar.gz` | 完整解压，允许 `xytlxgitquay.sh` 执行，双击并选择运行 |
+| Windows x64 试用 | `XytlxGitQuay-Windows-x64.exe` | 准备好 Git 后双击，无需安装 Python |
+| 首次使用 | `QuickStart.html（本地为先读我.html）` | 双击打开离线图文指南 |
+| 查看或修改源码 | `XytlxGitQuay-Source.zip` | 解压后阅读本文件和 [测试记录](docs/TESTING.md) |
 
 Linux 两包为与处理器架构无关的 Python 程序，依赖系统 Git 2.34+、Python 3.10+、Tk 8.6、中文字体，以及 X11 或 XWayland 图形会话。实测架构为 amd64。若软件安装器不可用，在安装包所在文件夹打开终端，执行以下命令。
 
 ```sh
-sudo apt install ./branchdesk_0.1.0_all.deb
+sudo apt install ./xytlxgitquay_0.1.1_all.deb
 ```
 
-如果便携版双击只打开文本编辑器，在解压后的 BranchDesk 文件夹里打开终端，执行 `sh ./branchdesk.sh`。Debian 系列可先用 `sudo apt install python3 python3-tk git fonts-noto-cjk` 补齐依赖。缺少桌面通知工具时，启动错误会写到终端。
+如果便携版双击只打开文本编辑器，在解压后的 XytlxGitQuay 文件夹里打开终端，执行 `sh ./xytlxgitquay.sh`。Debian 系列可先用 `sudo apt install python3 python3-tk git fonts-noto-cjk` 补齐依赖。缺少桌面通知工具时，启动错误会写到终端。
 
-Windows 试用包未签名，含 Python 与 Tcl/Tk，运行时会临时解压。应用优先寻找 PATH 中的 Git，也识别标准安装位置和当前用户已有的 Codex Git 运行时。缺少 Git 时请先从 [Git 下载页](https://git-scm.com/downloads) 安装 Git 并重新启动程序。请保留同目录中的 `LICENSES-Windows.txt`。本地交付未上传到外部平台。
+Windows 试用包未签名，含 Python 与 Tcl/Tk，运行时会临时解压。应用优先寻找 PATH 中的 Git，也识别标准安装位置和当前用户已有的 Codex Git 运行时。缺少 Git 时请先从 [Git 下载页](https://git-scm.com/downloads) 安装 Git 并重新启动程序。请保留同目录中的 `LICENSES-Windows.txt`。建议获取包含完整声明的 Windows ZIP。
 
 ## 从练习开始
 
@@ -73,13 +76,13 @@ python3 tools/build.py linux dist
 可选 Windows 构建依赖 PyInstaller，验证过 6.22.3。图标已经生成，重新绘制时可用 Pillow 运行 `tools/icon.py`。在独立构建环境运行以下命令，传入与本机运行库相符的 OpenSSL 许可文本路径。
 
 ```text
+python tools/notices.py . /path/to/openssl/LICENSE
 python tools/windows.py dist
-python tools/notices.py dist /path/to/openssl/LICENSE
-python tools/smoke_windows.py dist/BranchDesk-Windows-x64.exe
+python tools/smoke_windows.py dist/XytlxGitQuay-Windows-x64.exe
 ```
 
 在 Linux 或 Windows 可用 `python3 tools/guide.py dist` 生成图文说明。在已提交的 Git 源码仓库里，`python3 tools/build.py source dist` 从 HEAD 生成源码包。成品目录仅应包含平铺的发布文件，用 `python3 tools/build.py sums dist` 生成清单。Linux 在发布目录可用 `sha256sum -c SHA256SUMS.txt` 核对。校验和只验证文件一致性。
 
-卸载安装版可在软件管理器中移除 BranchDesk，或执行 `sudo apt remove branchdesk`。便携版关闭后移除程序文件夹即可。不要删除自己的项目目录。
+卸载安装版可在软件管理器中移除 XytlxGitQuay，或执行 `sudo apt remove xytlxgitquay`。便携版关闭后移除程序文件夹即可。不要删除自己的项目目录。
 
 [MIT 许可](LICENSE) · [第三方声明](THIRD_PARTY.md) · [变更记录](CHANGELOG.md)

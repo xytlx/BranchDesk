@@ -27,7 +27,7 @@ def executable():
             if path.is_file():
                 return str(path)
     if not git:
-        raise Problem("找不到 Git。请先安装 Git 2.34 或更高版本，然后重新打开 BranchDesk。")
+        raise Problem("找不到 Git。请先安装 Git 2.34 或更高版本，然后重新打开 XytlxGitQuay。")
     return git
 
 
@@ -345,7 +345,7 @@ class Repo:
 
 
 def demo():
-    repo = Repo.init(tempfile.mkdtemp(prefix="BranchDesk-"), isolated=True)
+    repo = Repo.init(tempfile.mkdtemp(prefix="XytlxGitQuay-"), isolated=True)
     repo.git("config", "--local", "user.name", "练习用户")
     repo.git("config", "--local", "user.email", "demo@example.invalid")
     md = repo.root/"旅行计划.md"

@@ -11,7 +11,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from branchdesk import VERSION
+from xytlxgitquay import VERSION
 
 
 def read(file):
@@ -31,7 +31,7 @@ def tar(files):
         for file, data in sorted(files.items()):
             entry = tarfile.TarInfo("./"+file)
             entry.size = len(data)
-            entry.mode = 0o755 if file.endswith(".sh") or file == "usr/bin/branchdesk" else 0o644
+            entry.mode = 0o755 if file.endswith(".sh") or file == "usr/bin/xytlxgitquay" else 0o644
             entry.uid = entry.gid = 0
             entry.uname = entry.gname = "root"
             bundle.addfile(entry, BytesIO(data))
@@ -45,27 +45,28 @@ def ar(name, data):
 
 
 def linux(out):
-    core = {p: read(p) for p in ("start.py", "branchdesk/__init__.py", "branchdesk/git.py",
-                                "branchdesk/ui.py", "branchdesk/widgets.py", "branchdesk/icon.png")}
-    shell = read("packaging/branchdesk.sh")
+    core = {p: read(p) for p in ("start.py", "xytlxgitquay/__init__.py", "xytlxgitquay/git.py",
+                                "xytlxgitquay/ui.py", "xytlxgitquay/widgets.py", "xytlxgitquay/icon.png")}
+    shell = read("packaging/xytlxgitquay.sh")
     guide = read("packaging/使用说明.txt")
-    portable = dict(core, **{"branchdesk.sh": shell, "使用说明.txt": guide, "LICENSE": read("LICENSE")})
-    (out/"BranchDesk-Linux.tar.gz").write_bytes(tar({"BranchDesk/"+f: d for f,d in portable.items()}))
-    files = {"usr/share/branchdesk/"+f: d for f, d in core.items()}
+    portable = dict(core, **{"xytlxgitquay.sh": shell, "使用说明.txt": guide, "THIRD_PARTY.md": read("THIRD_PARTY.md"), "LICENSE": read("LICENSE")})
+    (out/"XytlxGitQuay-Linux.tar.gz").write_bytes(tar({"XytlxGitQuay/"+f: d for f,d in portable.items()}))
+    files = {"usr/share/xytlxgitquay/"+f: d for f, d in core.items()}
     files.update({
-        "usr/bin/branchdesk": shell,
-        "usr/share/applications/branchdesk.desktop": read("packaging/branchdesk.desktop"),
-        "usr/share/icons/hicolor/128x128/apps/branchdesk.png": core["branchdesk/icon.png"],
-        "usr/share/doc/branchdesk/copyright": read("LICENSE"),
-        "usr/share/doc/branchdesk/README.zh_CN": guide,
+        "usr/bin/xytlxgitquay": shell,
+        "usr/share/applications/xytlxgitquay.desktop": read("packaging/xytlxgitquay.desktop"),
+        "usr/share/icons/hicolor/128x128/apps/xytlxgitquay.png": core["xytlxgitquay/icon.png"],
+        "usr/share/doc/xytlxgitquay/THIRD_PARTY.md": read("THIRD_PARTY.md"),
+        "usr/share/doc/xytlxgitquay/copyright": read("LICENSE"),
+        "usr/share/doc/xytlxgitquay/README.zh_CN": guide,
     })
     kib = sum((len(data)+1023)//1024 for data in files.values())
-    control = f"""Package: branchdesk
+    control = f"""Package: xytlxgitquay
 Version: {VERSION}
 Section: vcs
 Priority: optional
 Architecture: all
-Maintainer: BranchDesk contributors <maintainers@example.invalid>
+Maintainer: XytlxGitQuay contributors <maintainers@example.invalid>
 Installed-Size: {kib}
 Depends: git (>= 2.34), python3 (>= 3.10), python3-tk
 Recommends: fonts-noto-cjk
@@ -75,13 +76,13 @@ Description: Independent Chinese graphical Git client
     package = b"!<arch>\n"+ar("debian-binary", b"2.0\n")
     package += ar("control.tar.gz", tar({"control": control.encode()}))
     package += ar("data.tar.gz", tar(files))
-    (out/f"branchdesk_{VERSION}_all.deb").write_bytes(package)
+    (out/f"xytlxgitquay_{VERSION}_all.deb").write_bytes(package)
 
 
 def source(out):
     # Only tracked files, exactly as recorded in the local commit.
-    raw = subprocess.check_output(["git", "archive", "--format=zip", "--prefix=BranchDesk/", "HEAD"], cwd=ROOT)
-    target = out/"BranchDesk-Source.zip"
+    raw = subprocess.check_output(["git", "archive", "--format=zip", "--prefix=XytlxGitQuay/", "HEAD"], cwd=ROOT)
+    target = out/"XytlxGitQuay-Source.zip"
     target.write_bytes(raw)
     with zipfile.ZipFile(target) as archive:
         assert archive.testzip() is None

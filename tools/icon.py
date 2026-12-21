@@ -1,4 +1,4 @@
-"""Regenerate the original BranchDesk app icons. Build dependency only: Pillow."""
+"""Regenerate the original XytlxGitQuay app icons. Build dependency only: Pillow."""
 from pathlib import Path
 from PIL import Image, ImageDraw
 
@@ -12,5 +12,5 @@ draw.line([(157, 322), (157, 298), (167, 266), (188, 245), (218, 235), (301, 235
 for x, y in [(157, 126), (157, 378), (362, 126)]:
     draw.ellipse((x-59, y-59, x+59, y+59), fill='white' if x==157 else '#fdbc67')
     draw.ellipse((x-24, y-24, x+24, y+24), fill='#087969')
-im.resize((128, 128), Image.Resampling.LANCZOS).save(root/'branchdesk/icon.png')
-im.save(root/'packaging/branchdesk.ico', sizes=[(s,s) for s in (16,24,32,48,64,128,256)])
+im.resize((128, 128), Image.Resampling.LANCZOS).save(root/'xytlxgitquay/icon.png')
+im.save(root/'packaging/xytlxgitquay.ico', sizes=[(s,s) for s in (16,24,32,48,64,128,256)])

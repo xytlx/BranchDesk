@@ -28,7 +28,7 @@ class App:
         self.icon = tk.PhotoImage(master=root, file=str(Path(__file__).with_name("icon.png")))
         root.iconphoto(True, self.icon)
         self.mark = self.icon.subsample(4)
-        root.title("BranchDesk   ·   Git 工作台")
+        root.title("XytlxGitQuay   ·   Git 工作台")
         root.configure(bg=MIST)
         root.geometry(f"{min(1140,root.winfo_screenwidth()-48)}x{min(740,root.winfo_screenheight()-92)}")
         root.minsize(866, 560)
@@ -47,7 +47,7 @@ class App:
         self.top = frame(root, DARK)
         self.top.pack(fill="x")
         label(self.top, image=self.mark).pack(side="left", padx=(22, 9), pady=16)
-        label(self.top, "BranchDesk", 16, PAPER, True).pack(side="left")
+        label(self.top, "XytlxGitQuay", 16, PAPER, True).pack(side="left")
         button(self.top, "使用帮助", self.help, "nav", size=10).pack(side="right", padx=(8, 20))
         label(self.top, "v"+VERSION, 10, "#b9d6d6").pack(side="right", padx=8)
         self.home = frame(root, MIST)
@@ -106,7 +106,7 @@ class App:
 
         # Reclaim old Tk callback cycles on the UI thread before starting Git.
         gc.collect()
-        self.runner = threading.Thread(target=worker, name="BranchDesk Git")
+        self.runner = threading.Thread(target=worker, name="XytlxGitQuay Git")
         self.runner.start()
         self.win.after(30, finish)
 
@@ -365,7 +365,7 @@ class App:
         repo = self.repo
         name = "练习仓库" if repo.isolated else repo.root.name or str(repo.root)
         branch = state.branch or "分离的 HEAD"
-        self.win.title(f"{name}  ·  {branch}    —    BranchDesk")
+        self.win.title(f"{name}  ·  {branch}    —    XytlxGitQuay")
         self.project.config(text="仓库   "+short(name, 11)+"  ▾")
         self.branches.config(text="分支   "+short(branch, 13)+"  ▾")
         self.by.config(text=short(self.author[0], 11) or "设置署名")
@@ -571,7 +571,7 @@ class App:
     def help(self):
         if self.locked():
             return
-        d = self.dialog = Dialog(self.win, "BranchDesk   "+VERSION,
+        d = self.dialog = Dialog(self.win, "XytlxGitQuay   "+VERSION,
             "独立开源 Git 客户端，与 GitHub Desktop 无隶属关系。\n\n"
             "第一次使用可点「打开练习仓库」。文件位于系统临时目录，请勿用于长期保存。\n\n"
             "暂存相当于选中本次要保存的文件。取消暂存不会丢弃工作文件。若同一文件出现两次，说明暂存后又编辑过。再次暂存会用当前文件更新已选内容。\n\n"

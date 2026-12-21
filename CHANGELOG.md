@@ -1,3 +1,7 @@
+# v0.1.1 · 2026-12-21
+
+原项目名为 BranchDesk，0.1.1 起改用 XytlxGitQuay。保留原有版权署名和历史版本以便追溯。Windows 建议下载 XytlxGitQuay-Windows-x64.zip，解压后保留随附许可。补充[权利与来源说明](RIGHTS.md)，复核发布附件中的许可声明。
+
 # 变更记录
 
 ## 0.1.0
