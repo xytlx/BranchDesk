@@ -1,0 +1,12 @@
+.qa/
+__pycache__/
+*.py[cod]
+*.spec
+.venv/
+dist/
+build/
+.env*
+*.log
+.DS_Store
+.idea/
+.vscode/

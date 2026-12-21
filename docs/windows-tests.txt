@@ -1,0 +1,27 @@
+test_binary_and_large_preview (tests.test_git.GitTests.test_binary_and_large_preview) ... ok
+test_branch_guard_and_detached_recovery (tests.test_git.GitTests.test_branch_guard_and_detached_recovery) ... ok
+test_cannot_redirect_confirmed_push_or_send_to_multiple_urls (tests.test_git.GitTests.test_cannot_redirect_confirmed_push_or_send_to_multiple_urls) ... ok
+test_changed_index_blocks_unreviewed_commit_even_for_same_path (tests.test_git.GitTests.test_changed_index_blocks_unreviewed_commit_even_for_same_path) ... ok
+test_clone_push_pull_fast_forward_and_divergence (tests.test_git.GitTests.test_clone_push_pull_fast_forward_and_divergence) ... ok
+test_credentials_and_unsafe_transports_rejected (tests.test_git.GitTests.test_credentials_and_unsafe_transports_rejected) ... ok
+test_delete_and_rename (tests.test_git.GitTests.test_delete_and_rename) ... ok
+test_demo_uses_only_temp_and_sample_identity (tests.test_git.GitTests.test_demo_uses_only_temp_and_sample_identity) ... ok
+test_empty_directory_and_nested_selection (tests.test_git.GitTests.test_empty_directory_and_nested_selection) ... ok
+test_first_commit_and_unstage_leave_worktree_intact (tests.test_git.GitTests.test_first_commit_and_unstage_leave_worktree_intact) ... ok
+test_ignored_file_not_overwritten_on_switch (tests.test_git.GitTests.test_ignored_file_not_overwritten_on_switch) ... ok
+test_merge_conflict_blocks_changes (tests.test_git.GitTests.test_merge_conflict_blocks_changes) ... ok
+test_nested_repository_cannot_fall_back_to_parent (tests.test_git.GitTests.test_nested_repository_cannot_fall_back_to_parent) ... ok
+test_no_git_dir_inheritance (tests.test_git.GitTests.test_no_git_dir_inheritance) ... ok
+test_old_branch_cannot_receive_a_new_stage_operation (tests.test_git.GitTests.test_old_branch_cannot_receive_a_new_stage_operation) ... ok
+test_staged_and_worktree_views_are_distinct (tests.test_git.GitTests.test_staged_and_worktree_views_are_distinct) ... ok
+test_cancel_push_then_retry (tests.test_gui.DesktopTests.test_cancel_push_then_retry) ... ok
+test_cancel_replacing_partially_staged_file (tests.test_gui.DesktopTests.test_cancel_replacing_partially_staged_file) ... ok
+test_closed_window_drops_tk_resources_before_next_worker (tests.test_gui.DesktopTests.test_closed_window_drops_tk_resources_before_next_worker) ... ok
+test_first_session_and_history (tests.test_gui.DesktopTests.test_first_session_and_history) ... ok
+test_new_repository_identity_and_error_recovery (tests.test_gui.DesktopTests.test_new_repository_identity_and_error_recovery) ... ok
+test_linux_distribution (tests.test_release.ReleaseTests.test_linux_distribution) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 224.957s
+
+OK
