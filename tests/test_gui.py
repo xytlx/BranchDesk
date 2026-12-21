@@ -5,7 +5,7 @@ import time
 import weakref
 import tkinter as tk
 import unittest
-import xytlxgitquay as bd
+import lxgitquay as bd
 from tests.support import Sandbox
 
 

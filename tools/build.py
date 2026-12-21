@@ -11,7 +11,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from xytlxgitquay import VERSION
+from lxgitquay import VERSION
 
 
 def read(file):
@@ -31,7 +31,7 @@ def tar(files):
         for file, data in sorted(files.items()):
             entry = tarfile.TarInfo("./"+file)
             entry.size = len(data)
-            entry.mode = 0o755 if file.endswith(".sh") or file == "usr/bin/xytlxgitquay" else 0o644
+            entry.mode = 0o755 if file.endswith(".sh") or file == "usr/bin/lxgitquay" else 0o644
             entry.uid = entry.gid = 0
             entry.uname = entry.gname = "root"
             bundle.addfile(entry, BytesIO(data))
@@ -45,28 +45,28 @@ def ar(name, data):
 
 
 def linux(out):
-    core = {p: read(p) for p in ("start.py", "xytlxgitquay/__init__.py", "xytlxgitquay/git.py",
-                                "xytlxgitquay/ui.py", "xytlxgitquay/widgets.py", "xytlxgitquay/icon.png")}
-    shell = read("packaging/xytlxgitquay.sh")
+    core = {p: read(p) for p in ("start.py", "lxgitquay/__init__.py", "lxgitquay/git.py",
+                                "lxgitquay/ui.py", "lxgitquay/widgets.py", "lxgitquay/icon.png")}
+    shell = read("packaging/lxgitquay.sh")
     guide = read("packaging/使用说明.txt")
-    portable = dict(core, **{"xytlxgitquay.sh": shell, "使用说明.txt": guide, "THIRD_PARTY.md": read("THIRD_PARTY.md"), "LICENSE": read("LICENSE")})
-    (out/"XytlxGitQuay-Linux.tar.gz").write_bytes(tar({"XytlxGitQuay/"+f: d for f,d in portable.items()}))
-    files = {"usr/share/xytlxgitquay/"+f: d for f, d in core.items()}
+    portable = dict(core, **{"lxgitquay.sh": shell, "使用说明.txt": guide, "THIRD_PARTY.md": read("THIRD_PARTY.md"), "LICENSE": read("LICENSE")})
+    (out/"LXGitQuay-Linux.tar.gz").write_bytes(tar({"LXGitQuay/"+f: d for f,d in portable.items()}))
+    files = {"usr/share/lxgitquay/"+f: d for f, d in core.items()}
     files.update({
-        "usr/bin/xytlxgitquay": shell,
-        "usr/share/applications/xytlxgitquay.desktop": read("packaging/xytlxgitquay.desktop"),
-        "usr/share/icons/hicolor/128x128/apps/xytlxgitquay.png": core["xytlxgitquay/icon.png"],
-        "usr/share/doc/xytlxgitquay/THIRD_PARTY.md": read("THIRD_PARTY.md"),
-        "usr/share/doc/xytlxgitquay/copyright": read("LICENSE"),
-        "usr/share/doc/xytlxgitquay/README.zh_CN": guide,
+        "usr/bin/lxgitquay": shell,
+        "usr/share/applications/lxgitquay.desktop": read("packaging/lxgitquay.desktop"),
+        "usr/share/icons/hicolor/128x128/apps/lxgitquay.png": core["lxgitquay/icon.png"],
+        "usr/share/doc/lxgitquay/THIRD_PARTY.md": read("THIRD_PARTY.md"),
+        "usr/share/doc/lxgitquay/copyright": read("LICENSE"),
+        "usr/share/doc/lxgitquay/README.zh_CN": guide,
     })
     kib = sum((len(data)+1023)//1024 for data in files.values())
-    control = f"""Package: xytlxgitquay
+    control = f"""Package: lxgitquay
 Version: {VERSION}
 Section: vcs
 Priority: optional
 Architecture: all
-Maintainer: XytlxGitQuay contributors <maintainers@example.invalid>
+Maintainer: LXGitQuay contributors <maintainers@example.invalid>
 Installed-Size: {kib}
 Depends: git (>= 2.34), python3 (>= 3.10), python3-tk
 Recommends: fonts-noto-cjk
@@ -76,13 +76,13 @@ Description: Independent Chinese graphical Git client
     package = b"!<arch>\n"+ar("debian-binary", b"2.0\n")
     package += ar("control.tar.gz", tar({"control": control.encode()}))
     package += ar("data.tar.gz", tar(files))
-    (out/f"xytlxgitquay_{VERSION}_all.deb").write_bytes(package)
+    (out/f"lxgitquay_{VERSION}_all.deb").write_bytes(package)
 
 
 def source(out):
     # Only tracked files, exactly as recorded in the local commit.
-    raw = subprocess.check_output(["git", "archive", "--format=zip", "--prefix=XytlxGitQuay/", "HEAD"], cwd=ROOT)
-    target = out/"XytlxGitQuay-Source.zip"
+    raw = subprocess.check_output(["git", "archive", "--format=zip", "--prefix=LXGitQuay/", "HEAD"], cwd=ROOT)
+    target = out/"LXGitQuay-Source.zip"
     target.write_bytes(raw)
     with zipfile.ZipFile(target) as archive:
         assert archive.testzip() is None

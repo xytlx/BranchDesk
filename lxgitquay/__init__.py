@@ -1,8 +1,8 @@
 
-"""XytlxGitQuay • Independent Git desktop client."""
+"""LXGitQuay • Independent Git desktop client."""
 from .git import Repo, Problem, demo
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 
 
 def launch(window):

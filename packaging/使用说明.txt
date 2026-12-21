@@ -1,9 +1,9 @@
-XytlxGitQuay 0.1.1    独立开源 Git 客户端
+LXGitQuay 0.1.2    独立开源 Git 客户端
 
-Debian 12、Ubuntu 22.04 或更新版本优先选择 xytlxgitquay_0.1.1_all.deb。
-用软件安装器打开，确认依赖并安装，再在应用菜单中搜索 XytlxGitQuay。
-便携版请完整解压，在文件属性中允许执行 xytlxgitquay.sh，双击并选「运行」。
-若文件管理器只显示文本，在解压后的 XytlxGitQuay 文件夹打开终端，执行 sh ./xytlxgitquay.sh。
+Debian 12、Ubuntu 22.04 或更新版本优先选择 lxgitquay_0.1.2_all.deb。
+用软件安装器打开，确认依赖并安装，再在应用菜单中搜索 LXGitQuay。
+便携版请完整解压，在文件属性中允许执行 lxgitquay.sh，双击并选「运行」。
+若文件管理器只显示文本，在解压后的 LXGitQuay 文件夹打开终端，执行 sh ./lxgitquay.sh。
 需要图形桌面（X11 或 XWayland）、Python 3.10+、Tk 8.6、Git 2.34+ 和中文字体。
 Debian 系列可运行 sudo apt install python3 python3-tk git fonts-noto-cjk
 

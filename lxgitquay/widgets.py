@@ -92,7 +92,7 @@ class Dialog:
         win = self.win = tk.Toplevel(root, bg=PAPER)
         win.withdraw()
         win.transient(root)
-        win.title("XytlxGitQuay  ·  "+title)
+        win.title("LXGitQuay  ·  "+title)
         win.resizable(False, False)
         win.bind("<Escape>", lambda e: win.destroy())
         self.body = frame(win)

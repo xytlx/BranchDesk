@@ -1,6 +1,6 @@
 from pathlib import Path
 import os
-import xytlxgitquay as bd
+import lxgitquay as bd
 from tests.support import Sandbox
 
 AUTHOR = ("样例", "author@example.invalid")

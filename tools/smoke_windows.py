@@ -69,7 +69,7 @@ def run(source):
                 else:
                     raise RuntimeError("No matching window for "+target)
                 if args:
-                    demo, = [p for p in folder.glob("XytlxGitQuay-*") if p.is_dir()]
+                    demo, = [p for p in folder.glob("LXGitQuay-*") if p.is_dir()]
                     for git, expected in [(("log", "-1", "--format=%s"), "写下周末的行程"),
                                           (("branch", "--list"), "plan-b"), (("status", "--short"), "??")]:
                         raw = subprocess.check_output(["git", *git], cwd=demo, env=os.environ.copy())
