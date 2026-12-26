@@ -5,7 +5,7 @@ import time
 import weakref
 import tkinter as tk
 import unittest
-import lxgitquay as bd
+import lxcommitpier as bd
 from tests.support import Sandbox
 
 
@@ -21,6 +21,9 @@ class DesktopTests(Sandbox):
         self.ui = bd.launch(self.window)
         self.window.geometry("920x620")
         self.window.update()
+        if not self._testMethodName.startswith(("test_switch_", "test_language_", "test_closed_")):
+            self.ui.zh.invoke()
+            self.window.update()
 
     def dispose(self):
         # Tcl images and variables must be released by the thread that owns Tcl.
@@ -144,3 +147,56 @@ class DesktopTests(Sandbox):
         self.press(ui.dialog.primary)
         self.assertEqual(self.git("log", "-1", "--format=%ae"), "ada@example.invalid")
         self.assertFalse(ui.state.changes)
+
+    def test_switch_does_not_change_repository_or_draft(self):
+        from lxcommitpier import language
+        ui = self.ui
+        self.assertIn("Git workspace", self.window.title())
+        self.assertEqual(language.active(), "en")
+        self.assertIn("Open", ui.local.cget("text"))
+        self.press(ui.practice)
+        self.assertIn("Saturday", ui.preview.get("1.0", "end"))
+        self.press(ui.stage)
+        ui.message.insert(0, "旅行 · draft")
+        before = self.git("status", "--porcelain", cwd=ui.repo.root)
+        index = self.git("write-tree", cwd=ui.repo.root)
+        self.press(ui.zh)
+        self.assertIn("练习", self.window.title())
+        self.assertEqual(ui.message.get(), "旅行 · draft")
+        self.assertTrue(ui.state.staged)
+        self.assertEqual(before, self.git("status", "--porcelain", cwd=ui.repo.root))
+        self.assertEqual(index, self.git("write-tree", cwd=ui.repo.root))
+        self.assertEqual(language.preference().read_text(encoding="utf8"), "zh-CN")
+        self.press(ui.history_tab)
+        self.assertIn("weekend", ui.preview.get("1.0", "end").lower())
+        self.press(ui.en)
+        self.assertTrue(ui.history)
+        self.assertEqual(language.active(), "en")
+        self.assertIn("History", ui.history_tab.cget("text"))
+        self.press(ui.change_tab)
+        self.assertEqual(ui.message.get(), "旅行 · draft")
+        self.press(ui.save)
+        self.assertEqual(self.git("log", "-1", "--format=%s", cwd=ui.repo.root), "旅行 · draft")
+        self.press(ui.project)
+        self.press(ui.zh)
+        self.assertTrue(ui.resume.winfo_viewable())
+        self.press(ui.resume)
+        self.assertIn("练习", self.window.title())
+
+    def test_language_default_persistence_and_read_only_path(self):
+        from lxcommitpier import language
+        self.assertEqual(language.active(), "en")
+        self.press(self.ui.zh)
+        language.use("en", save=False)
+        self.assertEqual(language.active(), "en")
+        language.load()
+        self.assertEqual(language.active(), "zh-CN")
+        language.preference().write_text("es", encoding="utf8")
+        language.load()
+        self.assertEqual(language.active(), "en")
+        from unittest.mock import patch
+        with patch.object(language, "preference", return_value=self.base/"absent.json"/"nested"):
+            (self.base/"absent.json").write_text("-", encoding="utf8")
+            self.press(self.ui.zh)
+            self.assertEqual(language.active(), "zh-CN")
+            self.assertIn("本次", self.ui.notice.get())

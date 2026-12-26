@@ -1,8 +1,8 @@
 
-"""LXGitQuay • Independent Git desktop client."""
+"""LXCommitPier • Independent Git desktop client."""
 from .git import Repo, Problem, demo
 
-VERSION = "0.1.2"
+VERSION = "0.2.0"
 
 
 def launch(window):

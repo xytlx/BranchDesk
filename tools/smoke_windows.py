@@ -53,11 +53,11 @@ def run(source):
         exe = folder/source.name
         shutil.copyfile(source, exe)
         env = {k:v for k,v in os.environ.items() if not k.startswith(("GIT_", "PYTHON", "SSH_"))}
-        env.update(TMP=temp, TEMP=temp, TMPDIR=temp, GIT_CONFIG_NOSYSTEM="1", GIT_ALLOW_PROTOCOL="file",
+        env.update(LOCALAPPDATA=temp, TMP=temp, TEMP=temp, TMPDIR=temp, GIT_CONFIG_NOSYSTEM="1", GIT_ALLOW_PROTOCOL="file",
                    GIT_CONFIG_GLOBAL=str(folder/"empty"), GIT_CEILING_DIRECTORIES=str(folder))
         if (Path.home()/".cache/codex-runtimes/codex-primary-runtime/dependencies/native/git/cmd/git.exe").exists():
             env["PATH"] = os.pathsep.join([os.environ["SystemRoot"], os.environ["SystemRoot"]+"\\System32"])
-        for args, target in [([], "Git 工作台"), (["--demo"], "练习仓库")]:
+        for args, target in [([], "Git workspace"), (["--demo"], "Practice")]:
             process = subprocess.Popen([exe, *args], cwd=folder, env=env)
             try:
                 deadline = time.monotonic()+120
@@ -69,8 +69,8 @@ def run(source):
                 else:
                     raise RuntimeError("No matching window for "+target)
                 if args:
-                    demo, = [p for p in folder.glob("LXGitQuay-*") if p.is_dir()]
-                    for git, expected in [(("log", "-1", "--format=%s"), "写下周末的行程"),
+                    demo, = [p for p in folder.glob("LXCommitPier-*") if p.is_dir()]
+                    for git, expected in [(("log", "-1", "--format=%s"), "Plan a weekend trip"),
                                           (("branch", "--list"), "plan-b"), (("status", "--short"), "??")]:
                         raw = subprocess.check_output(["git", *git], cwd=demo, env=os.environ.copy())
                         assert expected in raw.decode("utf-8")

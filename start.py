@@ -1,7 +1,7 @@
 """Desktop entry point."""
 import sys
 import tkinter as tk
-from lxgitquay import launch
+from lxcommitpier import launch
 
 
 def main():

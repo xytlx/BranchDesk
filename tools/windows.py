@@ -10,8 +10,8 @@ build = root/".qa"/"pyi-work"
 build.mkdir(parents=True, exist_ok=True)
 os.environ["PYINSTALLER_CONFIG_DIR"] = str(root/".qa"/"pyi-cache")
 subprocess.run([sys.executable, "-m", "PyInstaller", "--clean", "--noconfirm",
-                "--onefile", "--windowed", "--name", "LXGitQuay-Windows-x64",
-                "--icon", str(root/"packaging/lxgitquay.ico"), "--add-data", str(root/"lxgitquay/icon.png")+":lxgitquay",
+                "--onefile", "--windowed", "--name", "LXCommitPier-Windows-x64",
+                "--icon", str(root/"packaging/lxcommitpier.ico"), "--add-data", str(root/"lxcommitpier/icon.png")+":lxcommitpier",
                 "--add-data", str(root/"LICENSES-Windows.txt")+":.",
                 "--add-data", str(root/"LICENSE")+":.", "--add-data", str(root/"THIRD_PARTY.md")+":.",
                 "--distpath", str(out), "--workpath", str(build), "--specpath", str(root/".qa"),

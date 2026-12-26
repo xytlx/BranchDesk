@@ -1,13 +1,13 @@
 [Desktop Entry]
 Type=Application
-Name=LXGitQuay
+Name=LXCommitPier
 GenericName=Git Client
 GenericName[zh_CN]=Git 图形客户端
 Comment=Review changes and manage local Git branches
 Comment[zh_CN]=查看改动、提交版本与管理本地分支
-Exec=/usr/bin/lxgitquay
-TryExec=/usr/bin/lxgitquay
-Icon=lxgitquay
+Exec=/usr/bin/lxcommitpier
+TryExec=/usr/bin/lxcommitpier
+Icon=lxcommitpier
 Terminal=false
 Categories=Development;RevisionControl;
 Keywords=git;branch;version;

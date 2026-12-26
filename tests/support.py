@@ -15,7 +15,7 @@ class Sandbox(TestCase):
         self.root = self.base / "工作 记录"
         self.root.mkdir()
         clean = {k: v for k, v in os.environ.items() if not k.startswith(("GIT_", "GCM_", "SSH_"))}
-        clean.update(HOME=str(self.base), XDG_CONFIG_HOME=str(self.base), GIT_CONFIG_NOSYSTEM="1",
+        clean.update(HOME=str(self.base), LOCALAPPDATA=str(self.base), XDG_CONFIG_HOME=str(self.base), GIT_CONFIG_NOSYSTEM="1",
                      GIT_CONFIG_GLOBAL=str(self.base/"empty"), GIT_ALLOW_PROTOCOL="file",
                      GIT_CEILING_DIRECTORIES=os.pathsep.join([str(self.base), str(self.base.parent)]),
                      GIT_TERMINAL_PROMPT="0", TMPDIR=str(self.base), TMP=str(self.base), TEMP=str(self.base))

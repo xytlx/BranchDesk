@@ -8,7 +8,7 @@ runtime = Path(sys.base_prefix)
 installer = distribution("pyinstaller")
 copying = next(f.locate() for f in installer.files if f.name == "COPYING.txt")
 sections = [
-    ("LXGitQuay", root/"LICENSE"),
+    ("LXCommitPier", root/"LICENSE"),
     ("Dependencies", root/"THIRD_PARTY.md"),
     ("Python Software Foundation / CPython", runtime/"LICENSE.txt"),
     ("Tcl/Tk", runtime/"tcl/tk8.6/license.terms"),

@@ -1,6 +1,6 @@
 from pathlib import Path
 import os
-import lxgitquay as bd
+import lxcommitpier as bd
 from tests.support import Sandbox
 
 AUTHOR = ("样例", "author@example.invalid")
@@ -9,6 +9,9 @@ AUTHOR = ("样例", "author@example.invalid")
 class GitTests(Sandbox):
     def setUp(self):
         super().setUp()
+        from lxcommitpier import language
+        language.use("zh-CN", save=False)
+        self.addCleanup(language.use, "en", save=False)
         self.assertTrue(hasattr(bd, "Repo"), "缺少仓库入口")
 
     def test_empty_directory_and_nested_selection(self):

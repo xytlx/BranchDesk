@@ -1,35 +1,39 @@
 """Small native Tk controls, shared colors and dialog lifecycle."""
+from .language import tr
 import tkinter as tk
 from tkinter import ttk, font
 
-INK = "#142d35"
-MUTED = "#526971"
-DARK = "#112f35"
-DEEP = "#194047"
+INK = "#1a273d"
+MUTED = "#51647c"
+DARK = "#101f36"
+DEEP = "#192e4e"
 PAPER = "#ffffff"
-MIST = "#f3f7f7"
-TEAL = "#087565"
-HOVER = "#075f52"
-PALE = "#dcf4eb"
-LINE = "#d8e3e3"
-ORANGE = "#ffbd6e"
-RUST = "#9b441e"
+MIST = "#eff3f9"
+TEAL = "#2358a5"
+HOVER = "#133e7d"
+PALE = "#dfedff"
+LINE = "#d7e1ee"
+ORANGE = "#91ebd4"
+RUST = "#983f2c"
 UI = "TkDefaultFont"
 MONO = "TkFixedFont"
 
 
 def setup(w):
-    global UI, MONO
+    global UI, MONO, CJK
     names = set(font.families(w))
     UI = next((f for f in ("Microsoft YaHei UI", "Noto Sans CJK SC", "WenQuanYi Micro Hei",
                             "Source Han Sans CN") if f in names), "sans-serif")
+    CJK = UI
+    if "Segoe UI" in names:
+        UI = tr("Segoe UI", CJK)
     MONO = next((f for f in ("Cascadia Mono", "Consolas", "DejaVu Sans Mono") if f in names), UI)
     w.option_add("*Font", (UI, 11))
     w.option_add("*TCombobox*Listbox.font", (UI, 11))
     style = ttk.Style(w)
     style.theme_use("clam")
     style.configure("Treeview", font=(UI, 11), background=PAPER, fieldbackground=PAPER,
-                    foreground=INK, rowheight=38, borderwidth=0, lightcolor=PAPER, darkcolor=PAPER)
+                    foreground=INK, rowheight=36, borderwidth=0, lightcolor=PAPER, darkcolor=PAPER)
     style.map("Treeview", background=[("selected", PALE)], foreground=[("selected", HOVER)])
     style.layout("Treeview", [("Treeview.treearea", {"sticky": "nswe"})])
     style.configure("TCombobox", padding=6, arrowsize=16, bordercolor=LINE)
@@ -53,11 +57,11 @@ def label(parent, text="", size=11, color=INK, bold=False, **kw):
                     padx=0, pady=0, **kw)
 
 
-def button(parent, title, command, kind="soft", *, x=14, y=8, size=11):
+def button(parent, title, command, kind="soft", *, x=14, y=8, size=10):
     bg, fg, over = {
-        "soft": (MIST, INK, "#e1edeb"), "main": (TEAL, PAPER, HOVER),
-        "nav": (DEEP, PAPER, "#28535a"), "light": (PALE, HOVER, "#c2ebde"),
-        "plain": (PAPER, MUTED, MIST), "sun": (ORANGE, DARK, "#ffd095")
+        "soft": (MIST, INK, "#e3eaf5"), "main": (TEAL, PAPER, HOVER),
+        "nav": (DEEP, PAPER, "#2d4877"), "light": (PALE, HOVER, "#c5dcfc"),
+        "plain": (PAPER, MUTED, MIST), "sun": (ORANGE, DARK, "#c4f7e8")
     }[kind]
     b = tk.Button(parent, text=title, command=command, cursor="hand2", font=(UI, size, "bold"),
                   relief="flat", overrelief="flat", bd=0, padx=x, pady=y, bg=bg, fg=fg, takefocus=1,
@@ -75,7 +79,7 @@ def button(parent, title, command, kind="soft", *, x=14, y=8, size=11):
 
 def entry(parent):
     return tk.Entry(parent, bg=PAPER, fg=INK, insertbackground=TEAL, selectbackground=TEAL,
-                    highlightthickness=1, highlightbackground="#8da3a4", highlightcolor=TEAL,
+                    highlightthickness=1, highlightbackground="#a1b2cc", highlightcolor=TEAL,
                     bd=6, relief="flat", font=(UI, 11))
 
 
@@ -92,7 +96,7 @@ class Dialog:
         win = self.win = tk.Toplevel(root, bg=PAPER)
         win.withdraw()
         win.transient(root)
-        win.title("LXGitQuay  ·  "+title)
+        win.title("LXCommitPier  ·  "+title)
         win.resizable(False, False)
         win.bind("<Escape>", lambda e: win.destroy())
         self.body = frame(win)
@@ -111,11 +115,12 @@ class Dialog:
         box.pack(fill="x")
         return box
 
-    def show(self, action="知道了", command=None, focus=None):
+    def show(self, action=None, command=None, focus=None):
+        action = action or tr("Got it", "知道了")
         self.primary = button(self.bar, action, command or self.win.destroy, "main")
         self.primary.pack(side="right")
         if command:
-            self.cancel = button(self.bar, "取消", self.win.destroy)
+            self.cancel = button(self.bar, tr("Cancel", "取消"), self.win.destroy)
             self.cancel.pack(side="right", padx=10)
         win = self.win
         root = win.master

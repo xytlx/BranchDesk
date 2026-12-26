@@ -1,3 +1,5 @@
+> Historical test notes for an earlier version. For LXCommitPier 0.2.0 see [verification](verification.md).
+
 > 以下为 0.1.0 版的历史记录，保留当时的项目名、文件名与测试范围。新版请参阅[使用说明](../README.md)和[权利说明](../RIGHTS.md)。
 
 # BranchDesk 0.1.0 验收记录

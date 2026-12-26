@@ -47,20 +47,20 @@ def deb(path):
 
 
 def check_packages(folder):
-    control, installed = deb(folder/"lxgitquay_0.1.2_all.deb")
-    for key in [b"Architecture: all", b"python3-tk", b"git (>= 2.34)", b"Version: 0.1.2"]:
+    control, installed = deb(folder/"lxcommitpier_0.2.0_all.deb")
+    for key in [b"Architecture: all", b"python3-tk", b"git (>= 2.34)", b"Version: 0.2.0"]:
         assert key in control["control"][1]
     config = ConfigParser(interpolation=None)
-    config.read_string(installed["usr/share/applications/lxgitquay.desktop"][1].decode())
+    config.read_string(installed["usr/share/applications/lxcommitpier.desktop"][1].decode())
     app = config["Desktop Entry"]
     assert installed[app["Exec"].lstrip("/")][0] == 0o755
     assert installed["usr/share/icons/hicolor/128x128/apps/"+app["Icon"]+".png"][1].startswith(b"\x89PNG")
-    portable = archive((folder/"LXGitQuay-Linux.tar.gz").read_bytes())
-    assert portable["LXGitQuay/lxgitquay.sh"][0] == 0o755
-    for file in ("start.py", "lxgitquay/__init__.py", "lxgitquay/ui.py", "lxgitquay/git.py",
-                 "lxgitquay/widgets.py", "lxgitquay/icon.png"):
-        assert portable["LXGitQuay/"+file] == installed["usr/share/lxgitquay/"+file]
-    for mode, script in (installed["usr/bin/lxgitquay"], portable["LXGitQuay/lxgitquay.sh"]):
+    portable = archive((folder/"LXCommitPier-Linux.tar.gz").read_bytes())
+    assert portable["LXCommitPier/lxcommitpier.sh"][0] == 0o755
+    for file in ("start.py", "lxcommitpier/__init__.py", "lxcommitpier/ui.py", "lxcommitpier/git.py",
+                 "lxcommitpier/widgets.py", "lxcommitpier/language.py", "lxcommitpier/icon.png"):
+        assert portable["LXCommitPier/"+file] == installed["usr/share/lxcommitpier/"+file]
+    for mode, script in (installed["usr/bin/lxcommitpier"], portable["LXCommitPier/lxcommitpier.sh"]):
         assert script.startswith(b"#!/bin/sh\n") and b"\r" not in script
         assert mode == 0o755
 

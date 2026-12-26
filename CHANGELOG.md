@@ -1,4 +1,16 @@
-# v0.1.2 · 2026-12-22
+# Release history
+
+## 0.2.0 · 2026-12-26
+
+- A new desktop layout for LXCommitPier with clear actions, keyboard focus and support for both English and Simplified Chinese.
+- English on first launch, with a local preference where available.
+- Updated packaging, verification instructions and demonstration screenshots.
+
+- The project is now called LXCommitPier. Links and package names have changed. Older releases remain available.
+
+## Earlier releases
+
+### v0.1.2 · 2026-12-22
 
 项目名由 XytlxGitQuay 调整为 LXGitQuay，保留历史许可与原始版权声明。
 
